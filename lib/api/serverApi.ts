@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import type { AxiosResponse } from "axios";
 import { api } from "@/app/api/api";
 import type { Note } from "@/types/note";
 import type { User } from "@/types/user";
@@ -62,7 +63,9 @@ export async function getMe(): Promise<User> {
   return response.data;
 }
 
-export async function checkSession(cookieHeader?: string): Promise<boolean> {
+export async function checkSession(
+  cookieHeader?: string,
+): Promise<AxiosResponse> {
   let cookie = cookieHeader;
 
   if (!cookie) {
@@ -70,15 +73,9 @@ export async function checkSession(cookieHeader?: string): Promise<boolean> {
     cookie = cookieStore.toString();
   }
 
-  try {
-    await api.get("/auth/session", {
-      headers: {
-        Cookie: cookie,
-      },
-    });
-
-    return true;
-  } catch {
-    return false;
-  }
+  return api.get("/auth/session", {
+    headers: {
+      Cookie: cookie,
+    },
+  });
 }
