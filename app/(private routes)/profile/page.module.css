@@ -1,0 +1,57 @@
+
+.main {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.title {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.avatarWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.info p {
+  margin: 0;
+}
+
+.editButton {
+  display: block;
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #0d6efd;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.editButton:hover {
+  background-color: #0b5ed7;
+}

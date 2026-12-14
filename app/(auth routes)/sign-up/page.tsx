@@ -1,0 +1,77 @@
+
+"use client";
+
+import { useState } from "react";
+import type { FormEvent } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { register } from "@/lib/api/clientApi";
+import { useAuthStore } from "@/lib/store/authStore";
+import styles from "./page.module.css";
+
+export default function SignUpPage() {
+  const router = useRouter();
+  const setUser = useAuthStore((state) => state.setUser);
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const user = await register({ email, password });
+      setUser(user);
+      router.push("/profile");
+    } catch (error) {
+  console.error("Registration error:", error);
+  setError("Не вдалося зареєструватися. Перевір помилку в консолі браузера.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <main className={styles.main}>
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <h1 className={styles.title}>Sign up</h1>
+
+        <label className={styles.label}>
+          Email
+          <input
+            className={styles.input}
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+        </label>
+
+        <label className={styles.label}>
+          Password
+          <input
+            className={styles.input}
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+          />
+        </label>
+
+        {error && <p className={styles.error}>{error}</p>}
+
+        <button className={styles.button} type="submit" disabled={isLoading}>
+          {isLoading ? "Signing up..." : "Sign up"}
+        </button>
+
+        <p className={styles.text}>
+          Already have an account? <Link href="/sign-in">Sign in</Link>
+        </p>
+      </form>
+    </main>
+  );
+}
