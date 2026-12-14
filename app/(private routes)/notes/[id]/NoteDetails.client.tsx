@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { fetchNoteById } from "../../../lib/api";
+import { fetchNoteById } from "@/lib/api/clientApi";
 import styles from "./NoteDetails.module.css";
 
 interface NoteDetailsClientProps {

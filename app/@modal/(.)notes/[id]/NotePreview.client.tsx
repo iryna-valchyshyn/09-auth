@@ -5,7 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 
 import { fetchNoteById } from "@/lib/api/clientApi";
 import Modal from "@/components/Modal/Modal";
-import styles from "../../../notes/[id]/NoteDetails.module.css";
+import styles from "@/app/(private routes)/notes/[id]/NoteDetails.module.css";
+
 
 interface NotePreviewClientProps {
   id: string;
