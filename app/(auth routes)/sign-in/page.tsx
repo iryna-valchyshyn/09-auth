@@ -27,7 +27,8 @@ export default function SignInPage() {
       const user = await login({ email, password });
       setUser(user);
       router.push("/profile");
-    } catch {
+    } catch (error) {
+      console.error("Login error:", error);
       setError("Не вдалося увійти. Перевірте email і пароль.");
     } finally {
       setIsLoading(false);
@@ -44,6 +45,7 @@ export default function SignInPage() {
           <input
             className={styles.input}
             type="email"
+            name="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -55,6 +57,7 @@ export default function SignInPage() {
           <input
             className={styles.input}
             type="password"
+            name="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
@@ -63,12 +66,17 @@ export default function SignInPage() {
 
         {error && <p className={styles.error}>{error}</p>}
 
-        <button className={styles.button} type="submit" disabled={isLoading}>
+        <button
+          className={styles.button}
+          type="submit"
+          disabled={isLoading}
+        >
           {isLoading ? "Signing in..." : "Sign in"}
         </button>
 
         <p className={styles.text}>
-          Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
+          Don&apos;t have an account?{" "}
+          <Link href="/sign-up">Sign up</Link>
         </p>
       </form>
     </main>

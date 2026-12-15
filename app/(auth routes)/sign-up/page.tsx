@@ -28,8 +28,10 @@ export default function SignUpPage() {
       setUser(user);
       router.push("/profile");
     } catch (error) {
-  console.error("Registration error:", error);
-  setError("Не вдалося зареєструватися. Перевір помилку в консолі браузера.");
+      console.error("Registration error:", error);
+      setError(
+        "Не вдалося зареєструватися. Перевір помилку в консолі браузера.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -45,6 +47,7 @@ export default function SignUpPage() {
           <input
             className={styles.input}
             type="email"
+            name="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -56,6 +59,7 @@ export default function SignUpPage() {
           <input
             className={styles.input}
             type="password"
+            name="password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
